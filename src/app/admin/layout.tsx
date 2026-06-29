@@ -25,8 +25,11 @@ import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { adminSessionAtom, adminSessionStorageKey, type AdminSession } from '../../state/adminSessionAtom';
+import { globalLoaderOpenAtom } from '../../state/uiLoaderAtom';
+import teamLogo from '../img/dteam.png';
+import universityLogo from '../img/utn.png';
 
 const drawerWidth = 260;
 
@@ -71,6 +74,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [session, setSession] = useAtom(adminSessionAtom);
+  const loaderOpen = useAtomValue(globalLoaderOpenAtom);
   const isLoggingOutRef = useRef(false);
 
   useEffect(() => {
@@ -94,6 +98,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
     isLoggingOutRef.current = false;
   }, [router, session]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.remove('screen-logos-public', 'screen-logos-admin');
+    root.style.setProperty('--screen-logo-left-url', `url("${teamLogo.src}")`);
+    root.style.setProperty('--screen-logo-right-url', `url("${universityLogo.src}")`);
+
+    if (!loaderOpen) {
+      root.classList.add('screen-logos-admin');
+    }
+
+    return () => {
+      root.classList.remove('screen-logos-admin');
+    };
+  }, [loaderOpen]);
 
   const activeHref = useMemo(() => {
     const exactMatch = navItems.find((item) => item.href === pathname);
@@ -243,7 +263,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         sx={{
           flexGrow: 1,
           p: { xs: 2, md: 3 },
-          pt: { xs: 2, md: 3 },
           background: 'linear-gradient(135deg, #0a1929 0%, #05101a 100%)',
           backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(76, 175, 80, 0.12) 0%, transparent 55%)',
         }}

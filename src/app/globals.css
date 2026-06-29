@@ -20,3 +20,79 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+html.screen-logos-public::before,
+html.screen-logos-public::after,
+html.screen-logos-admin::before,
+html.screen-logos-admin::after {
+  content: '';
+  position: fixed;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 1200;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+html.screen-logos-public::before,
+html.screen-logos-admin::before {
+  left: 14px;
+  background-image: var(--screen-logo-left-url);
+  filter: drop-shadow(0 0 14px rgba(76, 175, 80, 0.58)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+html.screen-logos-public::after,
+html.screen-logos-admin::after {
+  right: 14px;
+  background-image: var(--screen-logo-right-url);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.36)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+@media (min-width: 600px) {
+  html.screen-logos-public::before,
+  html.screen-logos-public::after,
+  html.screen-logos-admin::before,
+  html.screen-logos-admin::after {
+    top: 10px;
+    width: 56px;
+    height: 56px;
+  }
+
+  html.screen-logos-public::before,
+  html.screen-logos-admin::before {
+    left: 20px;
+  }
+
+  html.screen-logos-public::after,
+  html.screen-logos-admin::after {
+    right: 20px;
+  }
+}
+
+@media (min-width: 900px) {
+  html.screen-logos-public::before,
+  html.screen-logos-public::after,
+  html.screen-logos-admin::before,
+  html.screen-logos-admin::after {
+    top: 12px;
+    width: 64px;
+    height: 64px;
+  }
+
+  html.screen-logos-public::before {
+    left: 24px;
+  }
+
+  html.screen-logos-public::after,
+  html.screen-logos-admin::after {
+    right: 24px;
+  }
+
+  html.screen-logos-admin::before {
+    left: 276px;
+  }
+}

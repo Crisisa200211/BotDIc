@@ -154,7 +154,17 @@ export default function AdminArbitrosPage() {
 
   return (
     <Box>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2, gap: 2 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          mb: 2,
+          gap: 2,
+          pl: { xs: 0, md: 11 },
+          pr: { xs: 0, md: 11 },
+        }}
+      >
         <Typography variant="h5" sx={{ fontWeight: 900 }}>
           Árbitros
         </Typography>

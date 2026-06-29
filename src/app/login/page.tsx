@@ -19,9 +19,12 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import ArrowBackOutlinedIcon from '@mui/icons-material/ArrowBackOutlined';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { adminSessionAtom, adminSessionStorageKey, type AdminSession } from '../../state/adminSessionAtom';
-import { globalLoaderCountAtom } from '../../state/uiLoaderAtom';
+import { globalLoaderCountAtom, globalLoaderOpenAtom } from '../../state/uiLoaderAtom';
+import teamLogo from '../img/dteam.png';
+import universityLogo from '../img/utn.png';
+import { useEffect } from 'react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,6 +35,23 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [, setSession] = useAtom(adminSessionAtom);
   const setLoaderCount = useSetAtom(globalLoaderCountAtom);
+  const loaderOpen = useAtomValue(globalLoaderOpenAtom);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.remove('screen-logos-admin', 'screen-logos-public');
+    root.style.setProperty('--screen-logo-left-url', `url("${teamLogo.src}")`);
+    root.style.setProperty('--screen-logo-right-url', `url("${universityLogo.src}")`);
+
+    if (!loaderOpen) {
+      root.classList.add('screen-logos-public');
+    }
+
+    return () => {
+      root.classList.remove('screen-logos-public');
+    };
+  }, [loaderOpen]);
 
   const canSubmit = useMemo(() => {
     return email.trim().length > 0 && password.length > 0 && !isSubmitting;

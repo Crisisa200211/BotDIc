@@ -1,12 +1,13 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { Backdrop, Box, Typography } from '@mui/material';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { usePathname } from 'next/navigation';
-import { globalLoaderOpenAtom } from '../state/uiLoaderAtom';
+import { globalLoaderCountAtom, routeLoaderOpenAtom } from '../state/uiLoaderAtom';
 
 export default function FullScreenLoader() {
-  const globalOpen = useAtomValue(globalLoaderOpenAtom);
+  const globalLoaderCount = useAtomValue(globalLoaderCountAtom);
+  const setRouteLoaderOpen = useSetAtom(routeLoaderOpenAtom);
   const pathname = usePathname();
   const [routeOpen, setRouteOpen] = useState(false);
   const firstRenderRef = useRef(true);
@@ -15,26 +16,30 @@ export default function FullScreenLoader() {
   useEffect(() => {
     if (firstRenderRef.current) {
       firstRenderRef.current = false;
+      setRouteLoaderOpen(false);
       return;
     }
 
     setRouteOpen(true);
+    setRouteLoaderOpen(true);
     if (timeoutRef.current) {
       window.clearTimeout(timeoutRef.current);
     }
 
     timeoutRef.current = window.setTimeout(() => {
       setRouteOpen(false);
+      setRouteLoaderOpen(false);
     }, 500);
 
     return () => {
       if (timeoutRef.current) {
         window.clearTimeout(timeoutRef.current);
       }
+      setRouteLoaderOpen(false);
     };
-  }, [pathname]);
+  }, [pathname, setRouteLoaderOpen]);
 
-  const open = globalOpen || routeOpen;
+  const open = globalLoaderCount > 0 || routeOpen;
 
   return (
     <Backdrop

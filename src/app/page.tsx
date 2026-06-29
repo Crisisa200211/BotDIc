@@ -1,10 +1,34 @@
 'use client';
-import { Box, Container, Grid } from '@mui/material';
+import { Box, Button, Container, Grid } from '@mui/material';
 import Header from '../components/Header';
 import MatchesList from '../components/MatchesList';
 import StandingsTable from '../components/StandingsTable';
+import Link from 'next/link';
+import teamLogo from './img/dteam.png';
+import universityLogo from './img/utn.png';
+import { useAtomValue } from 'jotai';
+import { globalLoaderOpenAtom } from '../state/uiLoaderAtom';
+import { useEffect } from 'react';
 
 export default function Home() {
+  const loaderOpen = useAtomValue(globalLoaderOpenAtom);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.remove('screen-logos-admin', 'screen-logos-public');
+    root.style.setProperty('--screen-logo-left-url', `url("${teamLogo.src}")`);
+    root.style.setProperty('--screen-logo-right-url', `url("${universityLogo.src}")`);
+
+    if (!loaderOpen) {
+      root.classList.add('screen-logos-public');
+    }
+
+    return () => {
+      root.classList.remove('screen-logos-public');
+    };
+  }, [loaderOpen]);
+
   return (
     <Box
       sx={{
@@ -25,6 +49,18 @@ export default function Home() {
             <StandingsTable />
           </Grid>
         </Grid>
+
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4.5 }}>
+          <Button
+            component={Link}
+            href="/login"
+            variant="outlined"
+            color="primary"
+            sx={{ minWidth: 220, fontWeight: 900, py: 1.15 }}
+          >
+            Iniciar Sesión
+          </Button>
+        </Box>
       </Container>
     </Box>
   );

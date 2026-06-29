@@ -174,7 +174,7 @@ export default function AdminEncuentrosPage() {
 
   return (
     <Box>
-      <Typography variant="h5" sx={{ fontWeight: 900, mb: 2 }}>
+      <Typography variant="h5" sx={{ fontWeight: 900, mb: 2, pl: { xs: 0, md: 11 }, pr: { xs: 0, md: 11 } }}>
         Encuentros
       </Typography>
 

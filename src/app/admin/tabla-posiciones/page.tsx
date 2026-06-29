@@ -1,5 +1,5 @@
 'use client';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   Box,
@@ -97,7 +97,17 @@ export default function AdminTablaPosicionesPage() {
 
   return (
     <Box>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2, gap: 2 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          mb: 2,
+          gap: 2,
+          pl: { xs: 0, md: 11 },
+          pr: { xs: 0, md: 11 },
+        }}
+      >
         <Typography variant="h5" sx={{ fontWeight: 900 }}>
           Tabla de posiciones
         </Typography>
